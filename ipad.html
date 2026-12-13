@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPad · FMTT bêta</title>
+<meta name="claude:search" content="Simulateur d’iPad couché avec toute l’application FMTT de Mr. Van Damme, y compris ce qui attend d’être publié. On navigue comme sur la tablette d’un élève.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f4f2,#1d1916);--ink:light-dark(#2b211a,#f3ece6);--brun:#6b4f3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 14px}
+.barre button{font:600 14px Montserrat,sans-serif;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--brun);background:transparent;color:var(--ink);cursor:pointer}
+.barre button:focus-visible{outline:3px solid #4ea62e;outline-offset:2px}
+.scene{display:flex;justify-content:center;padding:0 10px 18px}
+.boite{position:relative}
+.ipad{position:absolute;top:0;left:0;transform-origin:0 0;width:1260px;height:900px;padding:40px;border-radius:56px;
+  background:linear-gradient(145deg,#3b3d41,#1b1c1f);box-shadow:0 0 0 3px #55585e inset,0 24px 50px rgba(0,0,0,.35)}
+.camera{position:absolute;left:18px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#0d0e10;box-shadow:0 0 0 2px #2a2c30}
+.ecran{width:1180px;height:820px;border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.etat{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:600 13px -apple-system,system-ui,sans-serif;color:#111;background:#f6f6f6}
+.safari{height:64px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#f6f6f6;border-bottom:1px solid #d9d9d9}
+.safari button{color:#2b7cf6;font-size:24px;width:30px;background:none;border:0;cursor:pointer;padding:0}
+.adresse{flex:1;max-width:560px;margin:0 auto;height:38px;border-radius:11px;background:#e4e4e6;display:flex;align-items:center;justify-content:center;font:500 15px -apple-system,system-ui,sans-serif;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+iframe{display:block;width:1180px;height:732px;border:0;background:#fff}
+.note{text-align:center;font-size:13px;opacity:.75;padding:0 14px 18px}
+</style>
+</head>
+<body>
+<div class="barre"><button type="button" id="accueil">Accueil de l’app</button><button type="button" id="recharger">Recharger</button></div>
+<div class="scene"><div class="boite" id="boite">
+  <div class="ipad" id="ipad"><span class="camera"></span>
+    <div class="ecran">
+      <div class="etat"><span id="heure">10:00</span><span>100 %</span></div>
+      <div class="safari"><button type="button" id="prec" aria-label="Page précédente">‹</button><button type="button" id="suiv" aria-label="Page suivante">›</button><div class="adresse" id="adresse">fmtt-atelier-numerique.github.io</div><button type="button" id="rech" aria-label="Recharger">⟳</button></div>
+      <iframe id="vue" title="Écran de l’iPad"></iframe>
+    </div>
+  </div>
+</div></div>
+<p class="note">Toute l’application, avec ce qui attend d’être publié. Version de test : les points ne sont pas envoyés et l’écran « atelier fermé » est désactivé.</p>
+<script>
+{
+  /* Simulateur complet (Denis, 13/12) : s'ouvre sur l'accueil, ou sur la page donnée après # (ex. #depassement-tp2-4.html) */
+  const vue = document.getElementById('vue'), adr = document.getElementById('adresse');
+  const ouvrir = f => { vue.src = f; };
+  vue.addEventListener('load', () => {
+    try {
+      const p = vue.contentWindow.location.pathname.split('/').pop() + vue.contentWindow.location.hash;
+      adr.textContent = 'fmtt-atelier-numerique.github.io/' + ('beta/' + (p.startsWith('index.html') ? p.slice(10) : p));
+      history.replaceState(null, '', '#' + p);
+    } catch (e) {}
+  });
+  document.getElementById('accueil').onclick = () => ouvrir('index.html');
+  document.getElementById('recharger').onclick = document.getElementById('rech').onclick = () => { try { vue.contentWindow.location.reload(); } catch (e) { vue.src = vue.src; } };
+  document.getElementById('prec').onclick = () => { try { vue.contentWindow.history.back(); } catch (e) {} };
+  document.getElementById('suiv').onclick = () => { try { vue.contentWindow.history.forward(); } catch (e) {} };
+  const ipad = document.getElementById('ipad'), boite = document.getElementById('boite');
+  const echelle = () => {
+    const s = Math.min(1, (document.documentElement.clientWidth - 20) / 1260, Math.max(.3, (window.innerHeight - 110) / 900));
+    ipad.style.transform = `scale(${s})`; boite.style.width = 1260 * s + 'px'; boite.style.height = 900 * s + 'px';
+  };
+  new ResizeObserver(echelle).observe(document.documentElement);
+  window.addEventListener('resize', echelle);
+  const h = new Date(); document.getElementById('heure').textContent = h.getHours() + ':' + String(h.getMinutes()).padStart(2, '0');
+  const depuisAdresse = () => { const dep = decodeURIComponent(location.hash.slice(1)); ouvrir(/^[\w\/.-]+\.html(#[\w-]*)?$/.test(dep) ? dep : 'index.html'); };
+  window.addEventListener('hashchange', depuisAdresse);
+  depuisAdresse();
+  echelle();
+}
+</script>
+</body>
+</html>
