@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta name="robots" content="noindex, nofollow" />
-  <script>(function(){var B="20261213185453";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
+  <script>(function(){var B="20261213201311";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
@@ -687,10 +687,10 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=20261213185453"></script>
-<script src="mode-prof.js?v=20261213185453"></script>
-<script src="test-entree.js?v=20261213185453"></script>
-<script src="signalement.js?v=20261213185453"></script>
+<script src="classement.js?v=20261213201311"></script>
+<script src="mode-prof.js?v=20261213201311"></script>
+<script src="test-entree.js?v=20261213201311"></script>
+<script src="signalement.js?v=20261213201311"></script>
 <!-- Photos du jeu (img/tp2-4/, choix de Denis du 12/12/2026), sans crédit visible :
      tache-01 P-4384342, tache-02 P-4311713, tache-03 X-5466146, tache-04 X-3140245, tache-05 P-3148716, tache-06 P-5215874,
      tache-07 P-1038522, tache-08 P-2941888, tache-09 P-3421177, tache-10 X-1094766, tache-11 X-5974243,
@@ -1037,7 +1037,7 @@ function suitePicto(){
    Points : 60 par tâche × (bons − erreurs) / nombre d'obligatoires.
    ══════════════════════════════════════════════════════════════ */
 /* Illustrations des tâches : vraies photos Pixabay et Pexels (choix de Denis du 12/12), sans texte ni EPI visible */
-const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg?v=20261213185453`;
+const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg?v=20261213201311`;
 const TACHES2 = [
   { c: 'Tronçonner un tube de métal', t: 'Un élève tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : le disque qui tourne peut attraper le gant.' } },
@@ -1174,7 +1174,7 @@ const DES3 = {
 };
 /* Photos des incidents (Pixabay/Unsplash, choix de Denis du 12/12) ; sinon notre petit dessin */
 const INC_IMG = new Set(['cartons', 'pistolet', 'gantsPerc', 'telephone', 'cutterS', 'cable', 'verre', 'plaques', 'papier', 'tache']);
-const imgInc = id => INC_IMG.has(id) ? `<img class="img-inc" src="img/tp2-4/inc-${id}.jpg?v=20261213185453" alt="">` : des(id);
+const imgInc = id => INC_IMG.has(id) ? `<img class="img-inc" src="img/tp2-4/inc-${id}.jpg?v=20261213201311" alt="">` : des(id);
 const des = (id, cl = 'des-inc') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${DES3[id]}</svg>`;
 const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21z" fill="${on ? '#c8102e' : 'none'}" stroke="#c8102e" stroke-width="2"/></svg>`;
 
