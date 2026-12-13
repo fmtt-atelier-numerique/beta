@@ -108,7 +108,7 @@ const TestEntree = (function () {
   function question() {
     const it = T.questions[T.i];
     window.scrollTo({ top: 0 });
-    const img = IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=20261213180718" alt="">` : '';
+    const img = IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=20261213185453" alt="">` : '';
     const contenu = `
         <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
         <div class="q-count">Question ${T.i + 1} / ${NB}</div>
