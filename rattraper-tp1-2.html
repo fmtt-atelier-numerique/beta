@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
   <meta name="robots" content="noindex, nofollow" />
-  <script>(function(){var B="20261213213104";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
+  <script>(function(){var B="20261213215641";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>BÊTA · Rattraper le TP 1.2 : le plan à l'échelle - FMTT</title>
-  <script src="retour.js?v=20261213213104"></script>
+  <script src="retour.js?v=20261213215641"></script>
   <meta name="description" content="Fiche de rattrapage du TP 1.2 : lire et utiliser un plan à l'échelle, la légende et ses symboles. Avec un petit test." />
   <meta property="og:title" content="Rattraper le TP 1.2 : le plan à l'échelle" />
   <meta property="og:description" content="Fiche de rattrapage du TP 1.2 : lire et utiliser un plan à l'échelle, la légende et ses symboles. Avec un petit test." />
@@ -116,7 +116,8 @@
 
     /* Vocabulaire */
     .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot { overflow: hidden; background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot > img { display: block; width: calc(100% + 32px); margin: -12px -16px 10px; aspect-ratio: 3 / 2; object-fit: cover; }
     .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
     .mot span { font-size: 15px; }
     .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
@@ -193,7 +194,7 @@
     <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b> l’essentiel, <b>essaie</b> le convertisseur, puis <b>teste-toi</b>.</p>
     <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
     </div>
-    <img class="fiche-image" src="img/tests/tp1-2.jpg?v=20261213213104" alt="">
+    <img class="fiche-image" src="img/tests/tp1-2.jpg?v=20261213215641" alt="">
   </div>
 
   <h2><span class="n">1</span>L’essentiel</h2>
@@ -251,12 +252,12 @@
 
   <h2><span class="n">2</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Plan</b><span>Dessin d’un lieu vu du dessus.</span></div>
-    <div class="mot"><b>Échelle</b><span>Combien de fois le dessin est plus petit que la réalité.</span></div>
-    <div class="mot"><b>Légende</b><span>Liste qui explique chaque symbole du plan.</span></div>
-    <div class="mot"><b>Symbole</b><span>Petit dessin simple qui représente un objet.</span></div>
-    <div class="mot"><b>Convention</b><span>Règle que tout le monde suit, pour se comprendre.</span></div>
-    <div class="mot"><b>Cote</b><span>Mesure réelle écrite sur le plan, entre deux flèches.</span></div>
+    <div class="mot"><img src="img/lexique/plan.jpg" alt="" loading="lazy"><b>Plan</b><span>Dessin d’un lieu vu du dessus.</span></div>
+    <div class="mot"><img src="img/lexique/echelle.jpg" alt="" loading="lazy"><b>Échelle</b><span>Combien de fois le dessin est plus petit que la réalité.</span></div>
+    <div class="mot"><img src="img/lexique/legende.jpg" alt="" loading="lazy"><b>Légende</b><span>Liste qui explique chaque symbole du plan.</span></div>
+    <div class="mot"><img src="img/lexique/symbole-conventionnel.jpg" alt="" loading="lazy"><b>Symbole</b><span>Petit dessin simple qui représente un objet.</span></div>
+    <div class="mot"><img src="img/lexique/convention.jpg" alt="" loading="lazy"><b>Convention</b><span>Règle que tout le monde suit, pour se comprendre.</span></div>
+    <div class="mot"><img src="img/lexique/cote.jpg" alt="" loading="lazy"><b>Cote</b><span>Mesure réelle écrite sur le plan, entre deux flèches.</span></div>
   </div>
 
   <h2><span class="n">3</span>Un exemple</h2>
@@ -489,8 +490,8 @@
   reel.dispatchEvent(new Event('input'));
   nouvellePartie();
 </script>
-<script src="classement.js?v=20261213213104"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
-<script src="signalement.js?v=20261213213104"></script>
+<script src="classement.js?v=20261213215641"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=20261213215641"></script>
 <script>
   // Arrivé depuis l’aide « ? » d’un jeu : le bouton du haut ramène au jeu (pas à l’accueil)
   (function () { const r = document.referrer, b = document.getElementById("retour");

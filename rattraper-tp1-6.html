@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
   <meta name="robots" content="noindex, nofollow" />
-  <script>(function(){var B="20261213213104";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
+  <script>(function(){var B="20261213215641";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>BÊTA · Rattraper le TP 1.6 : lire un pied à coulisse - FMTT</title>
-  <script src="retour.js?v=20261213213104"></script>
+  <script src="retour.js?v=20261213215641"></script>
   <meta name="description" content="Fiche de rattrapage du TP 1.6 : les parties du pied à coulisse, les 3 mesures, la lecture du vernier au dixième de millimètre. Avec un simulateur et un petit test." />
   <meta property="og:title" content="Rattraper le TP 1.6 : lire un pied à coulisse" />
   <meta property="og:description" content="Fiche de rattrapage du TP 1.6 : les parties du pied à coulisse, les 3 mesures, la lecture du vernier au dixième de millimètre. Avec un simulateur et un petit test." />
@@ -116,7 +116,8 @@
 
     /* Vocabulaire */
     .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot { overflow: hidden; background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot > img { display: block; width: calc(100% + 32px); margin: -12px -16px 10px; aspect-ratio: 3 / 2; object-fit: cover; }
     .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
     .mot span { font-size: 15px; }
     .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
@@ -203,7 +204,7 @@
     <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b> l’essentiel, <b>entraîne-toi</b> sur le simulateur, puis <b>teste-toi</b>.</p>
     <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
     </div>
-    <img class="fiche-image" src="img/tests/tp1-6.jpg?v=20261213213104" alt="">
+    <img class="fiche-image" src="img/tests/tp1-6.jpg?v=20261213215641" alt="">
   </div>
 
   <h2><span class="n">1</span>L’essentiel</h2>
@@ -296,12 +297,12 @@
 
   <h2><span class="n">5</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Pied à coulisse</b><span>Outil pour mesurer une longueur avec précision.</span></div>
-    <div class="mot"><b>Vernier</b><span>Petite règle qui glisse le long de la règle.</span></div>
-    <div class="mot"><b>Calibrer</b><span>Vérifier le zéro avant de mesurer.</span></div>
-    <div class="mot"><b>Alésage</b><span>Le diamètre intérieur d’un trou.</span></div>
-    <div class="mot"><b>Vis de blocage</b><span>Vis qu’on serre pour que rien ne bouge.</span></div>
-    <div class="mot"><b>Jauge de profondeur</b><span>Fine tige qui mesure la profondeur d’un trou.</span></div>
+    <div class="mot"><img src="img/lexique/pied-a-coulisse.jpg" alt="" loading="lazy"><b>Pied à coulisse</b><span>Outil pour mesurer une longueur avec précision.</span></div>
+    <div class="mot"><img src="img/lexique/vernier.jpg" alt="" loading="lazy"><b>Vernier</b><span>Petite règle qui glisse le long de la règle.</span></div>
+    <div class="mot"><img src="img/lexique/calibrer.jpg" alt="" loading="lazy"><b>Calibrer</b><span>Vérifier le zéro avant de mesurer.</span></div>
+    <div class="mot"><img src="img/lexique/alesage.jpg" alt="" loading="lazy"><b>Alésage</b><span>Le diamètre intérieur d’un trou.</span></div>
+    <div class="mot"><img src="img/lexique/vis-de-blocage.jpg" alt="" loading="lazy"><b>Vis de blocage</b><span>Vis qu’on serre pour que rien ne bouge.</span></div>
+    <div class="mot"><img src="img/lexique/jauge-de-profondeur.jpg" alt="" loading="lazy"><b>Jauge de profondeur</b><span>Fine tige qui mesure la profondeur d’un trou.</span></div>
   </div>
 
   <h2 id="test-titre"><span class="n">6</span>Teste-toi</h2>
@@ -572,8 +573,8 @@ function caliperSVG(ids){
   dessinerSimu();
   nouvellePartie();
 </script>
-<script src="classement.js?v=20261213213104"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
-<script src="signalement.js?v=20261213213104"></script>
+<script src="classement.js?v=20261213215641"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=20261213215641"></script>
 <script>
   // Arrivé depuis l’aide « ? » d’un jeu : le bouton du haut ramène au jeu (pas à l’accueil)
   (function () { const r = document.referrer, b = document.getElementById("retour");
