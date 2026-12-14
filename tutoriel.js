@@ -52,7 +52,7 @@ const Tutoriel = (function () {
     { jeu: 'classe', cible: '#tu-m-classes', titre: 'Dans un jeu : ta classe',
       texte: 'D’abord, touche ta classe. Tes points iront à ta classe. Ton nom n’est jamais enregistré.' },
     { jeu: 'test', cible: '#tu-m-test', titre: 'Le test d’entrée',
-      texte: 'Avant de jouer : <b>5 questions</b> sur le TP. Tu as droit à <b>2 erreurs</b>. Raté ? Relis la fiche, puis réessaie avec de nouvelles questions.' },
+      texte: 'Avant de jouer : un petit test sur le TP. Dès <b>3 bonnes réponses</b>, c\'est réussi. Tu as droit à <b>2 erreurs</b>. Raté ? Relis la fiche, puis réessaie avec de nouvelles questions.' },
     { jeu: 'jeu', cible: '#tu-m-jeu', titre: 'Le jeu',
       texte: 'Un jeu par TP : une mission, un défi… Ici, tu règles les piliers des montagnes russes. Chaque partie est différente !' },
     { jeu: 'jeu', cible: '#tu-m-aide', titre: 'Tu es bloqué ?',
@@ -172,12 +172,12 @@ const Tutoriel = (function () {
         <div class="tu-m-note">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</div></div>`,
     test: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte" id="tu-m-test"><h4>Test d’entrée</h4><div class="tu-m-test">
-        <img src="img/tests/tp1-1.jpg?v=20261214120929" alt="">
+        <img src="img/tests/tp1-1.jpg?v=20261214130306" alt="">
         <div class="q"><div class="tu-m-pastilles"><span>Question 1 sur 5</span><span>Erreurs : 0 sur 2</span></div>
           <div class="tu-m-q">Sur le plan, 1 cm représente 20 m. Un pilier de 3 cm mesure en vrai…</div>
           <div class="tu-m-opt ok">60 m</div><div class="tu-m-opt">23 m</div><div class="tu-m-opt">6 m</div></div></div></div>`,
     jeu: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
-      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><img src="img/tutoriel/jeu-tp1-1.jpg?v=20261214120929" alt="Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan."></div>`,
+      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><img src="img/tutoriel/jeu-tp1-1.jpg?v=20261214130306" alt="Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan."></div>`,
     fin: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte tu-m-fin" id="tu-m-fin"><h4>Bilan de partie</h4>
         <div>Je soussigné(e), <span class="vert">élève de la 1B</span>, déclare avoir joué à <span class="vert">« Les montagnes russes de Funland »</span> et gagné pour ma classe :</div>
