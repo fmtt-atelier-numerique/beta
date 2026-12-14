@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta name="robots" content="noindex, nofollow" />
-  <script>(function(){var B="20261214112105";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
+  <script>(function(){var B="20261214120929";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(!v||v===B)return;var u=new URL(location.href);if(u.searchParams.get("b")===v)return;u.searchParams.set("b",v);location.replace(u.href)}).catch(function(){})})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
@@ -577,7 +577,7 @@
     .bulle4m-inc { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 14px; } .bulle4m-inc p { margin: 0; }
     .bulle4m .opt { font-size: 14px; padding: 8px 10px; min-height: 0; }
     .pause4 { min-height: 36px; padding: 6px 14px; font-size: 14px; margin-left: 8px; }
-    .pause4-ecran { position: absolute; inset: 0; background: rgba(248,244,242,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 10; border-radius: 16px; }
+    .pause4-ecran { position: absolute; inset: 0; background: #f8f4f2;   /* opaque (Denis 14/12) : on ne voit plus le jeu pendant la pause */ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 50; border-radius: 16px; }
     .pause4-ecran[hidden] { display: none; } .pause4-ecran p { font: 800 34px 'Montserrat', sans-serif; color: var(--brun); margin: 0; } .pause4-ecran .btn { min-width: 220px; }
     .armoire5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .armoire5 .epi4 { min-height: 58px; font-size: 10px; padding: 4px 2px; } .armoire5 .epi4 .picto-s { width: 32px; height: 32px; }
@@ -687,10 +687,10 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=20261214112105"></script>
-<script src="mode-prof.js?v=20261214112105"></script>
-<script src="test-entree.js?v=20261214112105"></script>
-<script src="signalement.js?v=20261214112105"></script>
+<script src="classement.js?v=20261214120929"></script>
+<script src="mode-prof.js?v=20261214120929"></script>
+<script src="test-entree.js?v=20261214120929"></script>
+<script src="signalement.js?v=20261214120929"></script>
 <!-- Photos du jeu (img/tp2-4/, choix de Denis du 12/12/2026), sans crédit visible :
      tache-01 P-4384342, tache-02 P-4311713, tache-03 X-5466146, tache-04 X-3140245, tache-05 P-3148716, tache-06 P-5215874,
      tache-07 P-1038522, tache-08 P-2941888, tache-09 P-3421177, tache-10 X-1094766, tache-11 X-5974243,
@@ -1037,7 +1037,7 @@ function suitePicto(){
    Points : 60 par tâche × (bons − erreurs) / nombre d'obligatoires.
    ══════════════════════════════════════════════════════════════ */
 /* Illustrations des tâches : vraies photos Pixabay et Pexels (choix de Denis du 12/12), sans texte ni EPI visible */
-const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg?v=20261214112105`;
+const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg?v=20261214120929`;
 const TACHES2 = [
   { c: 'Tronçonner un tube de métal', t: 'Un élève tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : le disque qui tourne peut attraper le gant.' } },
@@ -1174,7 +1174,7 @@ const DES3 = {
 };
 /* Photos des incidents (Pixabay/Unsplash, choix de Denis du 12/12) ; sinon notre petit dessin */
 const INC_IMG = new Set(['cartons', 'pistolet', 'gantsPerc', 'telephone', 'cutterS', 'cable', 'verre', 'plaques', 'papier', 'tache']);
-const imgInc = id => INC_IMG.has(id) ? `<img class="img-inc" src="img/tp2-4/inc-${id}.jpg?v=20261214112105" alt="">` : des(id);
+const imgInc = id => INC_IMG.has(id) ? `<img class="img-inc" src="img/tp2-4/inc-${id}.jpg?v=20261214120929" alt="">` : des(id);
 const des = (id, cl = 'des-inc') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${DES3[id]}</svg>`;
 const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21z" fill="${on ? '#c8102e' : 'none'}" stroke="#c8102e" stroke-width="2"/></svg>`;
 
@@ -1575,6 +1575,7 @@ function arrive(el){
 function pause4(){
   if (j4.fin) return;
   j4.pause = !j4.pause;
+  if (j4.pause && (j4.selE || j4.selI)) { j4.selE = null; j4.selI = null; redessiner4(); }   // la bulle d'EPI se ferme : pas de réflexion pendant la pause
   const e = document.getElementById('pause4'); if (e) e.hidden = !j4.pause;
 }
 function tickRush(){
